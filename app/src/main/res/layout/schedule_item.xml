@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/schedule_item_margin_horizontal"
+    android:layout_marginVertical="@dimen/schedule_item_margin_vertical"
+    android:foreground="?android:attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/schedule_item_color"
+    app:cardCornerRadius="@dimen/schedule_item_corner_radius"
+    app:cardElevation="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/schedule_item_inner_padding">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="@dimen/schedule_item_icon_size"
+            android:layout_height="@dimen/schedule_item_icon_size"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/textViewTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/default_text_color"
+            android:textSize="@dimen/schedule_item_time_text_size"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/layoutState"
+            tools:text="10:42 AM" />
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/layoutState"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/schedule_item_state_layout_height"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="@dimen/schedule_item_state_layout_margin_top"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="@id/textViewTime"
+            app:cardCornerRadius="@dimen/schedule_item_state_layout_radius"
+            android:background="@color/success_background">
+
+            <TextView
+                android:id="@+id/textViewState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                tools:text="Successful"
+                android:textColor="@color/schedule_list_state_text_color"
+                android:textSize="@dimen/schedule_item_state_text_size"/>
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/textViewTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/schedule_item_title_margin_start"
+            android:layout_marginEnd="@dimen/schedule_item_title_margin_end"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/default_text_color"
+            android:textSize="@dimen/schedule_item_title_text_size"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/imageView"
+            app:layout_constraintEnd_toStartOf="@id/textViewTime"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Online Payment to Store" />
+
+        <TextView
+            android:id="@+id/textViewName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/schedule_list_subtitle_text_color"
+            android:textSize="@dimen/schedule_item_name_text_size"
+            app:layout_constraintStart_toStartOf="@id/textViewTitle"
+            app:layout_constraintEnd_toEndOf="@id/textViewTitle"
+            app:layout_constraintTop_toBottomOf="@id/textViewTitle"
+            tools:text="Jane Smith" />
+
+        <TextView
+            android:id="@+id/textViewDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/schedule_item_date_margin_top"
+            android:textColor="@color/schedule_list_subtitle_text_color"
+            android:textSize="@dimen/schedule_item_date_text_size"
+            app:layout_constraintStart_toStartOf="@id/textViewTitle"
+            app:layout_constraintEnd_toEndOf="@id/textViewTitle"
+            app:layout_constraintTop_toBottomOf="@id/textViewName"
+            tools:text="Aug 13, 2025" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

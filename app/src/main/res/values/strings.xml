@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">App Scheduler</string>
+    <string name="title_upcoming_schedules">Upcoming Schedules</string>
+    <string name="title_finished_schedules">Finished Schedules</string>
+    <string name="title_add_schedule">Add Schedule</string>
+    <string name="title_edit_schedule">Edit Schedule</string>
+    <string name="title_delete_schedule">Delete Schedule</string>
+    <string name="title_search">Search</string>
+
+    <string name="no_upcoming_schedules">No Upcoming Schedules</string>
+    <string name="no_finished_schedules">No Finished Schedules</string>
+
+
+    <!-- Schedule details -->
+    <string name="error_msg_already_executed">This schedule has already executed. You can’t update it. Please create a new one.</string>
+    <string name="error_msg_all_fields_are_not_filled">Please fill all fields and pick an app.</string>
+    <string name="error_msg_invalid_date_time">Scheduled date/time cannot be in the past.</string>
+    <string name="error_msg_schedule_creation_failed">Something went wrong while trying to scheduled the app launch.</string>
+    <string name="error_msg_permission_not_given">Alarm permission is not given. Please permit the app to user alarm.</string>
+    <string name="schedule_save_toast_msg">Schedule is saved.</string>
+    <string name="schedule_delete_toast_msg">Schedule is deleted.</string>
+    <string name="error_msg_schedule_already_deleted">The scheduled is already deleted.</string>
+    <string name="error_msg_schedule_delete_failed">Something went wrong while trying to delete scheduled.</string>
+    <string name="no_app_selected">No app selected</string>
+    <string name="save_schedule">Save Schedule</string>
+    <string name="update_schedule">Update Schedule</string>
+    <string name="query_hint">Search</string>
+    <string name="schedule_detail_title_hint">Schedule Title</string>
+    <string name="schedule_detail_app_chooser_text">Choose App</string>
+    <string name="schedule_detail_select_app_button_text">Select App</string>
+    <string name="schedule_detail_icon_content_description">App Icon</string>
+    <string name="schedule_detail_app_name_default_text">No app selected</string>
+
+
+    <string name="schedule_detail_delete_dialog_title">Delete Item</string>
+    <string name="schedule_detail_delete_dialog_msg">Are you sure you want to delete this item? This action cannot be undone.</string>
+    <string name="schedule_detail_delete_dialog_positive_button_text">Delete</string>
+    <string name="schedule_detail_delete_dialog_negative_button_text">Cancel</string>
+
+    <!-- Permission Related -->
+    <string name="permission_required_message">The app needs the following permissions:\\n%1$s\\n\\nWithout these, some features may not work.</string>
+    <string name="permission_required_title">Permissions Required</string>
+    <string name="permission_popup_grant_button_text">Grant</string>
+    <string name="permission_popup_cancel_button_text">Cancel</string>
+    <string name="enable_unrestricted_background_popup_title">Enable Unrestricted Background Usage</string>
+    <string name="enable_unrestricted_background_popup_msg">To ensure alarms and notifications work reliably, please allow unrestricted background usage for this app.\n\n This prevents the system from delaying alarms or stopping background tasks.</string>
+    <string name="enable_unrestricted_background_popup_positive_button_text">Open Settings</string>
+    <string name="enable_unrestricted_background_popup_negative_button_text">Skip</string>
+</resources>

@@ -1,0 +1,49 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="schedule_item_margin_horizontal">16dp</dimen>
+    <dimen name="schedule_item_margin_vertical">8dp</dimen>
+    <dimen name="schedule_item_corner_radius">16dp</dimen>
+    <dimen name="schedule_item_inner_padding">16dp</dimen>
+    <dimen name="schedule_item_icon_size">48dp</dimen>
+    <dimen name="schedule_item_time_text_size">20sp</dimen>
+
+    <dimen name="schedule_item_state_layout_height">30dp</dimen>
+    <dimen name="schedule_item_state_layout_margin_top">20dp</dimen>
+    <dimen name="schedule_item_state_layout_radius">6dp</dimen>
+    <dimen name="schedule_item_state_text_size">12sp</dimen>
+
+
+    <dimen name="schedule_item_title_margin_start">16dp</dimen>
+    <dimen name="schedule_item_title_margin_end">8dp</dimen>
+    <dimen name="schedule_item_title_text_size">16sp</dimen>
+
+    <dimen name="schedule_item_name_text_size">14sp</dimen>
+
+    <dimen name="schedule_item_date_text_size">12sp</dimen>
+    <dimen name="schedule_item_date_margin_top">4dp</dimen>
+    <dimen name="app_chooser_dialog_padding">12dp</dimen>
+    <dimen name="fragment_no_schedule_text_margin_horizontal">8dp</dimen>
+    <dimen name="fragment_no_schedule_text_margin_top">8dp</dimen>
+    <dimen name="fragment_no_schedule_text_size">20sp</dimen>
+
+    <!-- Schedule Details -->
+    <dimen name="schedule_detail_title_margin_top">16dp</dimen>
+    <dimen name="schedule_detail_app_chooser_text_size">16sp</dimen>
+    <dimen name="schedule_detail_app_chooser_margin_top">24dp</dimen>
+    <dimen name="schedule_detail_select_app_button_margin_top">8dp</dimen>
+    <dimen name="schedule_detail_icon_layout_margin_top">8dp</dimen>
+    <dimen name="schedule_detail_icon_size">40dp</dimen>
+    <dimen name="schedule_detail_app_name_margin_start">12dp</dimen>
+    <dimen name="schedule_detail_app_name_text_size">16sp</dimen>
+    <dimen name="schedule_detail_error_text_margin_top">16dp</dimen>
+    <dimen name="schedule_detail_save_button_margin_top">24dp</dimen>
+
+    <!-- App Chooser -->
+    <dimen name="app_chooser_item_padding_start">16dp</dimen>
+    <dimen name="app_chooser_item_padding_end">40dp</dimen>
+    <dimen name="app_chooser_text_margin_start">16dp</dimen>
+    <dimen name="app_chooser_text_size">16sp</dimen>
+    <dimen name="app_chooser_item_height">56dp</dimen>
+</resources>
