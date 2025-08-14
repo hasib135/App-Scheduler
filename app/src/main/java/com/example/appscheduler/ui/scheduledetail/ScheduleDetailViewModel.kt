@@ -101,8 +101,7 @@ class ScheduleDetailViewModel(application: Application) : AndroidViewModel(appli
                     scheduleRepository.update(schedule)
                 }
 
-
-                if (scheduleId != newScheduleId) cancelAlarm(scheduleId)
+                if (scheduleId != newScheduleId) cancelSchedule(scheduleId)
                 scheduleOrUpdateAlarm(newScheduleId, scheduledTimeInMillis, pkg)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to create schedule", exception)
@@ -149,7 +148,7 @@ class ScheduleDetailViewModel(application: Application) : AndroidViewModel(appli
         )
     }
 
-    private fun cancelAlarm(scheduleId: Long) {
+    private fun cancelSchedule(scheduleId: Long) {
         val context = getApplication<Application>().applicationContext
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
@@ -168,6 +167,7 @@ class ScheduleDetailViewModel(application: Application) : AndroidViewModel(appli
         viewModelScope.launch {
             var deleteCount = 0
             try {
+                cancelSchedule(schedule.id)
                 deleteCount = scheduleRepository.delete(schedule)
             } catch (exception: Exception) {
                 _dataStatus.postValue(DataStatus.DeleteError(ContextCompat.getString(

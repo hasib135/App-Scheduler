@@ -15,6 +15,7 @@ import com.example.appscheduler.model.ScheduleRepository
 import com.example.appscheduler.model.ScheduleState
 import io.mockk.coEvery
 import io.mockk.coJustRun
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -216,12 +217,15 @@ class ScheduleDetailViewModelTest {
             scheduledTimeInMillis = 1000
         )
         coEvery { mockRepository.delete(testSchedule) } returns 1
+        every { mockContext.getSystemService(Context.ALARM_SERVICE) } returns mockAlarmManager
+
 
         viewModel.deleteSchedule(testSchedule)
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.dataStatus.value
         assert(state is DataStatus.DeleteSuccess)
+        verify { mockAlarmManager.cancel(any(PendingIntent::class)) }
     }
 
     @Test
@@ -236,22 +240,21 @@ class ScheduleDetailViewModelTest {
             scheduledTimeInMillis = 1000
         )
         coEvery { mockRepository.delete(testSchedule) } returns 0
+        every { mockContext.getSystemService(Context.ALARM_SERVICE) } returns mockAlarmManager
         val errorMessage = "Schedule already deleted"
         every { mockContext.getString(any()) } returns errorMessage
 
-        // When
         viewModel.deleteSchedule(testSchedule)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Then
         val state = viewModel.dataStatus.value
         assert(state is DataStatus.DeleteError)
         assert(errorMessage == (state as DataStatus.DeleteError).message)
+        verify { mockAlarmManager.cancel(any(PendingIntent::class)) }
     }
 
     @Test
-    fun `deleteSchedule should handle exceptions`() = runTest {
-        // Given
+    fun `deleteSchedule should handle exceptions of database`() = runTest {
         val testSchedule = Schedule(
             id = 1,
             appName = "Test Schedule 1",
@@ -263,13 +266,36 @@ class ScheduleDetailViewModelTest {
         )
         val exception = Exception("Database error")
         coEvery { mockRepository.delete(testSchedule) } throws exception
+        every { mockContext.getSystemService(Context.ALARM_SERVICE) } returns mockAlarmManager
 
-        // When
         viewModel.deleteSchedule(testSchedule)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Then
         val state = viewModel.dataStatus.value
         assert(state is DataStatus.DeleteError)
+        verify { mockAlarmManager.cancel(any(PendingIntent::class)) }
+    }
+
+    @Test
+    fun `deleteSchedule should handle exceptions of AlarmManager cancel`() = runTest {
+        val testSchedule = Schedule(
+            id = 1,
+            appName = "Test Schedule 1",
+            state = ScheduleState.PENDING,
+            title = "Title 1",
+            packageName = "packageName 1",
+            icon = null,
+            scheduledTimeInMillis = 1000
+        )
+        val exception = Exception("Alarm manager error")
+        every { mockContext.getSystemService(Context.ALARM_SERVICE) } returns mockAlarmManager
+        coEvery { mockAlarmManager.cancel(any(PendingIntent::class)) } throws exception
+
+        viewModel.deleteSchedule(testSchedule)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = viewModel.dataStatus.value
+        assert(state is DataStatus.DeleteError)
+        coVerify(exactly = 0) { mockRepository.delete(any())}
     }
 }
